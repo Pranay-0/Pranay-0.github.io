@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CV of Pranay Patel, Computer Science and Information Systems student at Rhodes University.">
+  <title>Pranay Patel | CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a08;
+      --panel: #11130f;
+      --ink: #f2f2eb;
+      --muted: #aaa99f;
+      --line: #44463d;
+      --accent: #d6ff3f;
+      --pixel: "Press Start 2P", "Courier New", monospace;
+      --terminal: "VT323", "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(214,255,63,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214,255,63,.025) 1px, transparent 1px),
+        var(--bg);
+      background-size: 24px 24px;
+      font: 1.25rem/1.45 var(--terminal);
+    }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 2;
+      padding: 8px 12px;
+      color: #000;
+      background: var(--accent);
+    }
+    .skip-link:focus { left: 8px; }
+    .page { width: min(1060px, calc(100% - 40px)); margin: 36px auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      background: #171914;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .lights { color: var(--accent); letter-spacing: .3em; }
+    .resume {
+      border: 1px solid var(--line);
+      padding: clamp(22px, 5vw, 56px);
+      background: rgba(17,19,15,.96);
+      box-shadow: 8px 8px 0 #25271e;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 38px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--line);
+      font-size: 1rem;
+    }
+    .toolbar a { text-decoration: none; }
+    .toolbar a:hover { text-decoration: underline; }
+    .toolbar .actions { display: flex; flex-wrap: wrap; gap: 18px; }
+    .eyebrow, h2 {
+      color: var(--accent);
+      font: 400 .62rem/1.8 var(--pixel);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .eyebrow { margin: 0 0 14px; }
+    h1 {
+      max-width: 13ch;
+      margin: 0;
+      font: 400 clamp(1.2rem, 3vw, 1.8rem)/1.8 var(--pixel);
+      letter-spacing: .02em;
+    }
+    .degree {
+      max-width: 46ch;
+      margin: 14px 0 12px;
+      color: var(--muted);
+      font-size: 1.45rem;
+    }
+    .intro { max-width: 70ch; margin: 0; font-size: 1.3rem; }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 22px;
+      margin: 20px 0 38px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .contact a { overflow-wrap: anywhere; }
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(230px, .8fr);
+      gap: clamp(28px, 6vw, 64px);
+    }
+    section { margin: 0 0 34px; }
+    h2 { margin: 0 0 16px; }
+    .entry {
+      position: relative;
+      margin-left: 7px;
+      padding: 0 0 23px 20px;
+      border-left: 1px solid var(--line);
+    }
+    .entry:last-child { padding-bottom: 0; }
+    .entry::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: -5px;
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--accent);
+      background: var(--panel);
+    }
+    h3 { margin: 0 0 2px; font-size: 1.32rem; font-weight: 400; }
+    .where, .when { margin: 0; color: var(--muted); }
+    .when { color: var(--accent); font-size: 1rem; }
+    ul { margin: 9px 0 0; padding-left: 19px; }
+    li { padding-left: 3px; }
+    li + li { margin-top: 3px; }
+    .side-section { padding-top: 2px; }
+    .side-section + .side-section { padding-top: 20px; border-top: 1px dashed var(--line); }
+    .side-section p { margin: 0 0 12px; }
+    .side-section p:last-child { margin-bottom: 0; }
+    .side-section strong { color: var(--ink); font-weight: 400; }
+    .hobbies { margin-top: 8px; }
+    .endmark {
+      margin: 18px 0 0;
+      color: var(--muted);
+      text-align: right;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 680px) {
+      .page { width: min(100% - 24px, 600px); margin: 16px auto; }
+      .resume { padding: 22px 18px; }
+      .topbar { font-size: .9rem; }
+      .content { grid-template-columns: 1fr; gap: 0; }
+      .toolbar { align-items: flex-start; flex-direction: column; margin-bottom: 28px; }
+    }
+    @media print {
+      :root { color-scheme: light; --bg: #fff; --panel: #fff; --ink: #111; --muted: #444; --line: #999; --accent: #111; }
+      @page { margin: 14mm; }
+      body { color: #111; background: #fff; font-size: 11pt; }
+      .page { width: 100%; margin: 0; }
+      .topbar, .toolbar, .endmark { display: none; }
+      .resume { border: 0; padding: 0; background: #fff; box-shadow: none; }
+      .content { grid-template-columns: 1.55fr .8fr; gap: 28px; }
+      h1 { font-size: 16pt; }
+      .entry { break-inside: avoid; }
+      a { color: #111; text-decoration: none; }
+      section { margin-bottom: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to CV</a>
+  <div class="page">
+    <div class="topbar" aria-hidden="true">
+      <span>PP://PERSONAL-DOSSIER</span>
+      <span class="lights">● ● ●</span>
+    </div>
+    <main class="resume" id="main">
+      <nav class="toolbar" aria-label="Page navigation">
+        <a href="index.html">← Back to profile</a>
+        <div class="actions">
+          <a href="./White%20Black%20Elegant%20Modern%20Corporate%20CV%20Resume.pdf" target="_blank" rel="noopener">Open original PDF ↗</a>
+          <a href="#" onclick="window.print(); return false;">Print / Save PDF</a>
+        </div>
+      </nav>
+
+      <header>
+        <p class="eyebrow">Curriculum vitae // Personal dossier</p>
+        <h1>Pranay Patel</h1>
+        <p class="degree">BSc Computer Science &amp; Information Systems · Rhodes University</p>
+        <p class="intro">Hardworking and passionate Computer Science student with a strong academic foundation and hands-on teaching experience. Demonstrates proven ability to collaborate effectively in team environments through multiple group projects. Eager to apply technical skills and problem-solving ability in a professional setting.</p>
+        <div class="contact" aria-label="Contact details">
+          <a href="mailto:pranay.patel0804@gmail.com">pranay.patel0804@gmail.com</a>
+          <a href="https://www.linkedin.com/in/pranay-patel-a200653b2" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Pranay-0" target="_blank" rel="noopener">GitHub: Pranay-0</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <div>
+          <section aria-labelledby="experience">
+            <h2 id="experience">Experience</h2>
+            <article class="entry">
+              <h3>Computer Science Tutor</h3>
+              <p class="where">Rhodes University</p>
+              <p class="when">2025 – Present</p>
+              <ul>
+                <li>Tutor undergraduate students in ICT and Computer Science 112 modules.</li>
+                <li>Explain complex programming concepts and assist with problem-solving.</li>
+                <li>Also serve as a tutor within the Rhodes Developers Society.</li>
+              </ul>
+            </article>
+            <article class="entry">
+              <h3>Warehouse Assistant</h3>
+              <p class="where">Sparkrite Electrical</p>
+              <p class="when">2023 · Several months</p>
+              <ul>
+                <li>Performed manual labour and assisted with inventory management.</li>
+                <li>Developed time management and physical endurance in a fast-paced environment.</li>
+              </ul>
+            </article>
+          </section>
+
+          <section aria-labelledby="volunteer">
+            <h2 id="volunteer">Volunteer work</h2>
+            <article class="entry">
+              <h3>Volunteer Chef</h3>
+              <p class="where">Kyle Preparatory School</p>
+              <ul><li>Prepared and served meals for school community events.</li></ul>
+            </article>
+            <article class="entry">
+              <h3>Event Volunteer</h3>
+              <p class="where">KidzCan Charity, Zimbabwe</p>
+              <ul><li>Assisted in organising and running charity events aimed at supporting children with cancer.</li></ul>
+            </article>
+          </section>
+        </div>
+
+        <aside aria-label="Education and additional information">
+          <section class="side-section" aria-labelledby="education">
+            <h2 id="education">Education</h2>
+            <p><strong>Rhodes University</strong><br>BSc Computer Science &amp; Information Systems</p>
+            <p><strong>Kyle College</strong><br>O level and A level</p>
+          </section>
+
+          <section class="side-section" aria-labelledby="literacy">
+            <h2 id="literacy">Technical literacy</h2>
+            <p><strong>Programming:</strong> Python, Java, C, PHP, JavaScript</p>
+            <p><strong>Web:</strong> HTML, CSS, JavaScript</p>
+            <p><strong>Databases:</strong> SQL, MongoDB</p>
+          </section>
+
+          <section class="side-section" aria-labelledby="skills">
+            <h2 id="skills">Skills</h2>
+            <p>Problem solving · Critical thinking · Database literacy · Team player · Good communicator · Intuitive learner · Web development</p>
+          </section>
+
+          <section class="side-section" aria-labelledby="hobbies">
+            <h2 id="hobbies">Outside work</h2>
+            <p class="hobbies">Hiking · Going to the gym · Painting and drawing · Travelling · Reading</p>
+          </section>
+        </aside>
+      </div>
+      <p class="endmark" aria-hidden="true">END OF FILE _</p>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranay Patel | Computer Science &amp; Information Systems</title>
+<meta name="description" content="Pranay Patel, Computer Science tutor and Computer Science and Information Systems student at Rhodes University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000; --panel:#252525; --screen:#a6a6a6; --label:#6f6f6f;
+    --ink:#fff; --dim:#a0a0a0; --bar:#d6ff3f; --accent:#d6ff3f;
+    --px:'Press Start 2P','Courier New',monospace;
+    --mono:'VT323','Courier New',monospace;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{background:var(--bg)}
+  body{
+    min-height:100vh;color:var(--ink);font-family:var(--mono);font-size:1.6rem;line-height:1.25;
+    background:
+      linear-gradient(135deg,#1a1a1a 0,#000 55%),var(--bg);
+    padding:clamp(16px,4vw,48px);
+  }
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:1000px;margin:0 auto;display:grid;gap:28px}
+
+  /* banner */
+  .banner{
+    position:relative;overflow:hidden;background:#222;border:4px solid #fff;padding:28px;
+    display:flex;justify-content:space-between;align-items:center;gap:20px;
+    background-image:linear-gradient(115deg,#5a5a5a 0,#1d1d1d 60%);
+    box-shadow:8px 8px 0 #333;
+  }
+  .banner::before{
+    content:"1 0 1 1 0 1 1 1 0 0 0 1 0 1 1 0 1 1 1 0 0 0 1 0 1 1 0 1 1 1 0 0 0 1 0 1 1 0 1 1 1 0 0 0 1 0 1 1 0 1 1";
+    position:absolute;inset:0;padding:8px;color:rgba(255,255,255,.08);font-size:2.6rem;line-height:1.05;
+    word-spacing:10px;letter-spacing:6px;pointer-events:none;
+  }
+  h1{position:relative;font:400 clamp(1.3rem,4.4vw,2.6rem)/1.5 var(--px);text-transform:none}
+  h1 span{display:block}
+  .cursor{animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hearts{position:relative;font-size:2rem;letter-spacing:6px;color:var(--accent);white-space:nowrap}
+  .hearts b{font-weight:400;color:var(--accent)}
+
+  /* card */
+  .card{
+    position:relative;display:grid;grid-template-columns:1fr 1fr;border:4px solid #fff;background:#000;
+    box-shadow:8px 8px 0 #333;
+  }
+  .card::after{
+    content:"";position:absolute;inset:7px;border:1px solid rgba(214,255,63,.38);
+    pointer-events:none;z-index:1;
+  }
+  .side{padding:30px}
+  .front{display:grid;gap:16px;align-content:start}
+  .screen{
+    position:relative;background:var(--screen);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;
+    border:4px solid #000;outline:4px solid #fff;box-shadow:inset 0 0 0 2px var(--accent);
+  }
+  .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;image-rendering:auto}
+  .screen .ph{position:absolute;inset:0;display:grid;place-items:center;font:400 3rem var(--px);color:#444}
+  .screen .ph[hidden]{display:none}
+  .tag{
+    position:absolute;left:0;top:14px;background:var(--accent);color:#000;padding:9px 11px;
+    font:400 .58rem/1.7 var(--px);
+  }
+  .role{font-size:1.7rem;color:#fff;border-top:1px dashed #737373;padding-top:14px}
+  .back{background:var(--panel);display:grid;gap:20px;align-content:space-between}
+  .card-id{font:400 .58rem/1.8 var(--px);letter-spacing:.04em;color:var(--accent)}
+  .back p{font-size:1.7rem;max-width:34ch}
+  .mail{font-family:var(--px);font-size:.62rem;line-height:1.8;word-break:break-all;color:#eee}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .stat{display:grid;gap:7px}
+  .meter{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;width:100%;padding:3px;background:#000}
+  .meter i{display:block;height:12px;background:#303030;border-top:1px solid #484848}
+  .meter i.on{background:var(--bar);border-top-color:#efffa8}
+  .stat span{font-size:1.2rem;color:#ddd}
+
+  /* links */
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .btn{
+    display:block;text-decoration:none;background:#111;border:4px solid #fff;padding:16px 18px;
+    box-shadow:6px 6px 0 #555;transition:transform .08s,box-shadow .08s,border-color .08s;
+  }
+  .btn:hover,.btn:focus-visible{transform:translate(4px,4px);box-shadow:2px 2px 0 #555;background:#222;border-color:var(--accent)}
+  .btn small{display:block;font:400 .6rem/1.6 var(--px);color:var(--accent);margin-bottom:8px}
+  .btn strong{font-weight:400;font-size:1.5rem;word-break:break-all}
+  footer{font-size:1.2rem;color:var(--dim);border-top:1px dashed #555;padding-top:12px}
+
+  @media (max-width:720px){
+    .card{grid-template-columns:1fr}
+    .banner{flex-direction:column;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){.cursor{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="banner">
+    <h1><span>Pranay</span><span>Patel<b class="cursor">_</b></span></h1>
+    <div class="hearts" aria-hidden="true">♥♥♥♥♥</div>
+  </header>
+
+  <section class="card" aria-label="Profile card">
+    <div class="side front">
+      <div class="screen">
+        <!-- Put your picture or pixel avatar next to this file as avatar.png -->
+        <img src="pranay_avatar1.png" alt="Pixel avatar of Pranay Patel" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+        <div class="ph" aria-hidden="true">PP</div>
+        
+      </div>
+      <p class="role">Computer Science Honours Student at Rhodes University</p>
+    </div>
+
+    <div class="side back">
+      <div class="card-id">PROFILE // 001 &nbsp;·&nbsp; PLAYER CARD</div>
+      <div>
+        <p>Computer Science Honours student at Rhodes University in Makhanda, Eastern Cape, South Africa.</p>
+      </div>
+      <div class="mail">pranay.patel0804@gmail.com</div>
+      <div class="stats" id="stats" aria-label="Skill levels out of 10">
+        <!-- change the numbers below to set each bar (0 to 10) -->
+        <div class="stat" data-v="8"><div class="meter"></div><span>coding:</span></div>
+        <div class="stat" data-v="7"><div class="meter"></div><span>creativity:</span></div>
+        <div class="stat" data-v="9"><div class="meter"></div><span>learning:</span></div>
+        <div class="stat" data-v="9"><div class="meter"></div><span>ambition:</span></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="links" aria-label="Links">
+    <a class="btn" href="https://www.linkedin.com/in/pranay-patel-a200653b2" target="_blank" rel="noopener"><small>LINKEDIN</small><strong>pranay-patel</strong></a>
+    <a class="btn" href="https://github.com/Pranay-0" target="_blank" rel="noopener"><small>GITHUB</small><strong>Pranay-0</strong></a>
+    <a class="btn" href="mailto:pranay.patel0804@gmail.com"><small>EMAIL</small><strong>pranay.patel0804</strong></a>
+    <a class="btn" href="cv.html"><small>VIEW MY CV</small><strong>curriculum vitae</strong></a>
+  </nav>
+
+  <footer>Rhodes University · Makhanda <span aria-hidden="true">/</span> PROFILE NO. 001</footer>
+</main>
+
+<script>
+  document.querySelectorAll('.stat').forEach(function(s){
+    var v = Math.max(0, Math.min(10, +s.dataset.v || 0)), m = s.querySelector('.meter');
+    for (var i = 0; i < 10; i++){
+      var b = document.createElement('i');
+      if (i < v) b.className = 'on';
+      m.appendChild(b);
+    }
+    s.setAttribute('aria-label', s.querySelector('span').textContent + ' ' + v + ' out of 10');
+  });
+</script>
+</body>
+</html>
